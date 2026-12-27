@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar release da versão do manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          node --check main.js
+          V=$(jq -er .version manifest.json)
+          FILES="main.js manifest.json"
+          if [ -f styles.css ]; then FILES="$FILES styles.css"; fi
+          if gh release view "$V" >/dev/null 2>&1; then
+            gh release upload "$V" $FILES --clobber
+          else
+            gh release create "$V" $FILES --target "$GITHUB_SHA" --title "$V" --notes "$(git log -1 --format=%s)"
+          fi

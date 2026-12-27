@@ -1,0 +1,9 @@
+{
+  "id": "selecionar-linha",
+  "name": "Selecionar linha",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Botão para a barra do celular: toque seleciona a linha; segure para selecionar o parágrafo ou a nota inteira.",
+  "author": "Alan",
+  "isDesktopOnly": false
+}
